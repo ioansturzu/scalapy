@@ -1,0 +1,116 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_CACHE_DIR: ${{ github.workspace }}/.cache/pip
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.10-slim
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: .cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            pip-${{ runner.os }}-
+
+      - name: Install system dependencies
+        run: |
+          apt-get update -y
+          apt-get install -y --no-install-recommends \
+            git build-essential gfortran \
+            libopenmpi-dev openmpi-bin \
+            libscalapack-openmpi-dev
+
+      - name: Expose ScaLAPACK as libscalapack.so
+        run: |
+          set -euo pipefail
+          ldconfig
+          SCALAPACK_SO="$(ldconfig -p | awk '/libscalapack-openmpi\.so/ {print $NF; exit}')"
+          if [ -z "${SCALAPACK_SO:-}" ]; then
+            echo "ERROR: libscalapack-openmpi.so not found by ldconfig; check libscalapack-openmpi-dev installation." >&2
+            ldconfig -p | grep -i scalapack || true
+            exit 1
+          fi
+          echo "Using ScaLAPACK library: $SCALAPACK_SO"
+          mkdir -p /usr/local/lib
+          ln -sf "$SCALAPACK_SO" /usr/local/lib/libscalapack.so
+          ldconfig
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade "pip<24" wheel
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+
+      - name: Lint (compileall)
+        run: |
+          python -m compileall scalapy
+
+  pytest:
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.10-slim
+    needs: lint
+
+    # This avoids a common OpenMPI shared-memory issue in containerized CI.
+    env:
+      OMPI_MCA_btl_vader_single_copy_mechanism: none
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: .cache/pip
+          key: pip-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+            pip-${{ runner.os }}-
+
+      - name: Install system dependencies
+        run: |
+          apt-get update -y
+          apt-get install -y --no-install-recommends \
+            git build-essential gfortran \
+            libopenmpi-dev openmpi-bin \
+            libscalapack-openmpi-dev
+
+      - name: Expose ScaLAPAPCK as libscalapack.so
+        run: |
+          set -euo pipefail
+          ldconfig
+          SCALAPACK_SO="$(ldconfig -p | awk '/libscalapack-openmpi\.so/ {print $NF; exit}')"
+          if [ -z "${SCALAPACK_SO:-}" ]; then
+            echo "ERROR: libscalapack-openmpi.so not found by ldconfig; check libscalapack-openmpi-dev installation." >&2
+            ldconfig -p | grep -i scalapack || true
+            exit 1
+          fi
+          echo "Using ScaLAPACK library: $SCALAPACK_SO"
+          mkdir -p /usr/local/lib
+          ln -sf "$SCALAPACK_SO" /usr/local/lib/libscalapack.so
+          ldconfig
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade "pip<24" wheel
+          python -m pip install -r requirements.txt
+          python -m pip install -e .
+
+      - name: Run pytest under MPI
+        run: |
+          mpiexec --allow-run-as-root --oversubscribe -n 4 python -m pytest tests
+
