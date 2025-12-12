@@ -1,0 +1,801 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>User guide &#8212; scalapy  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Blockcyclic Utilities (blockcyclic)" href="blockcyclic.html" />
+    <link rel="prev" title="Examples" href="examples.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">scalapy  documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="readme.html">
+    Project overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    User guide
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="developer_guide.html">
+    Developer guide
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="readme.html">
+    Project overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="getting_started.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="tutorial.html">
+    Tutorial
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="developer_guide.html">
+    Developer guide
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="blockcyclic.html">Blockcyclic Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">blockcyclic</span></code>)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.numrc.html">scalapy.blockcyclic.numrc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.indices_rc.html">scalapy.blockcyclic.indices_rc</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.num_blocks.html">scalapy.blockcyclic.num_blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.num_c_blocks.html">scalapy.blockcyclic.num_c_blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.num_lblocks.html">scalapy.blockcyclic.num_lblocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.num_c_lblocks.html">scalapy.blockcyclic.num_c_lblocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.blockcyclic.partial_last_block.html">scalapy.blockcyclic.partial_last_block</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="hdf5utils.html">HDF5 Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">hdf5utils</span></code>)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.hdf5utils.ensure_hdf5_dataset.html">scalapy.hdf5utils.ensure_hdf5_dataset</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.hdf5utils.write_matrix.html">scalapy.hdf5utils.write_matrix</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="routines.html">Routines</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines._pxxxevr.html">scalapy.routines._pxxxevr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines._pxxxgvx.html">scalapy.routines._pxxxgvx</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.eigh.html">scalapy.routines.eigh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.cholesky.html">scalapy.routines.cholesky</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.dot.html">scalapy.routines.dot</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.lu.html">scalapy.routines.lu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.svd.html">scalapy.routines.svd</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.inv.html">scalapy.routines.inv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.triinv.html">scalapy.routines.triinv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.pinv.html">scalapy.routines.pinv</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.pinv2.html">scalapy.routines.pinv2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.qr.html">scalapy.routines.qr</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.transpose.html">scalapy.routines.transpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.conj.html">scalapy.routines.conj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.hconj.html">scalapy.routines.hconj</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.copy.html">scalapy.routines.copy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.copy_sliced.html">scalapy.routines.copy_sliced</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.extract_vector.html">scalapy.routines.extract_vector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.resort.html">scalapy.routines.resort</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.triu.html">scalapy.routines.triu</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.routines.tril.html">scalapy.routines.tril</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="util.html">scalapy Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">util</span></code>)</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated/scalapy.util.flatten.html">scalapy.util.flatten</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">User guide</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="user-guide">
+<h1>User guide<a class="headerlink" href="#user-guide" title="Link to this heading">#</a></h1>
+<p>This section describes the main concepts and workflows when using scalapy.
+It complements the API reference by focusing on how to do tasks rather than
+listing every function <span id="id1">[<a class="reference internal" href="#id12" title="Peter J. Schmid. Dynamic mode decomposition of numerical and experimental data. Journal of Fluid Mechanics, 656:5–28, 2010. URL: https://doi.org/10.1017/S0022112010001217, doi:10.1017/S0022112010001217.">6</a>, <a class="reference internal" href="#id13" title="Jonathan H. Tu, Clarence W. Rowley, Dirk M. Luchtenburg, Steven L. Brunton, and J. Nathan Kutz. On dynamic mode decomposition: theory and applications. Journal of Computational Dynamics, 1(2):391–421, 2014. URL: https://doi.org/10.3934/jcd.2014.1.391, doi:10.3934/jcd.2014.1.391.">11</a>]</span>.</p>
+<section id="concepts">
+<h2>Concepts<a class="headerlink" href="#concepts" title="Link to this heading">#</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="blockcyclic.html">Blockcyclic Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">blockcyclic</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hdf5utils.html">HDF5 Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">hdf5utils</span></code>)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="routines.html">Routines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="util.html">scalapy Utilities (<code class="xref py py-mod docutils literal notranslate"><span class="pre">util</span></code>)</a></li>
+</ul>
+</div>
+</section>
+<section id="workflows">
+<h2>Workflows<a class="headerlink" href="#workflows" title="Link to this heading">#</a></h2>
+<p>This section summarises common workflows using <a class="reference internal" href="api/generated/scalapy.html#module-scalapy" title="scalapy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy</span></code></a> on
+distributed-memory systems. It is intended as a bridge between the API
+reference and the DMD-focused technical notes <span id="id2">[<a class="reference internal" href="#id16" title="Jonathan H. Tu, Eric A. Askham, Steven L. Brunton, J. Nathan Kutz, and Michael O. Williams. Streaming approximate dynamic mode decomposition algorithms for big data. SIAM Journal on Applied Dynamical Systems, 15(1):152–184, 2016. URL: https://doi.org/10.1137/15M1017955, doi:10.1137/15M1017955.">10</a>, <a class="reference internal" href="#id13" title="Jonathan H. Tu, Clarence W. Rowley, Dirk M. Luchtenburg, Steven L. Brunton, and J. Nathan Kutz. On dynamic mode decomposition: theory and applications. Journal of Computational Dynamics, 1(2):391–421, 2014. URL: https://doi.org/10.3934/jcd.2014.1.391, doi:10.3934/jcd.2014.1.391.">11</a>]</span>.</p>
+<section id="creating-and-distributing-matrices">
+<h3>Creating and distributing matrices<a class="headerlink" href="#creating-and-distributing-matrices" title="Link to this heading">#</a></h3>
+<p>ScaLAPACK distributes matrices over a 2-D process grid using a block-cyclic
+layout: the global matrix is partitioned into blocks of fixed size, and
+blocks are assigned to ranks in a round-robin fashion over the process
+grid. This scheme balances work and memory and enables
+efficient Level-3 BLAS operations.</p>
+<p>In <a class="reference internal" href="api/generated/scalapy.html#module-scalapy" title="scalapy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy</span></code></a> the typical pattern is:</p>
+<ol class="arabic simple">
+<li><p>Construct a <code class="xref py py-class docutils literal notranslate"><span class="pre">GridContext</span></code> defining the process
+grid.</p></li>
+<li><p>Enter a <code class="xref py py-func docutils literal notranslate"><span class="pre">shape_context()</span></code> that fixes both the grid and
+a block shape.</p></li>
+<li><p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">scalapy.core.DistributedMatrix</span></code> and helper functions such as
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.core.fromnumpy()</span></code>, <code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.core.fromsparse_csr()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.core.array()</span></code> to create distributed matrices.</p></li>
+</ol>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mpi4py</span><span class="w"> </span><span class="kn">import</span> <span class="n">MPI</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scalapy</span><span class="w"> </span><span class="kn">import</span> <span class="n">blacs</span><span class="p">,</span> <span class="n">core</span>
+
+<span class="n">comm</span> <span class="o">=</span> <span class="n">MPI</span><span class="o">.</span><span class="n">COMM_WORLD</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">blacs</span><span class="o">.</span><span class="n">GridContext</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">comm</span><span class="o">=</span><span class="n">comm</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">core</span><span class="o">.</span><span class="n">shape_context</span><span class="p">(</span><span class="n">block_shape</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">context</span><span class="o">=</span><span class="n">grid</span><span class="p">):</span>
+    <span class="c1"># Create an empty 1,000 x 1,000 distributed matrix</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">DistributedMatrix</span><span class="p">((</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">))</span>
+
+    <span class="c1"># Load data from a NumPy array</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="n">local</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+    <span class="n">A2</span> <span class="o">=</span> <span class="n">core</span><span class="o">.</span><span class="n">fromnumpy</span><span class="p">(</span><span class="n">local</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For large datasets stored on disk, each rank typically reads its portion of
+the data (for example using HDF5 hyperslabs) and assigns it into its local
+part of a <code class="xref py py-class docutils literal notranslate"><span class="pre">DistributedMatrix</span></code>. The block-cyclic mapping from global
+indices to local indices is handled by <a class="reference internal" href="api/generated/scalapy.html#module-scalapy" title="scalapy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy</span></code></a> and the underlying
+ScaLAPACK utilities such as <code class="docutils literal notranslate"><span class="pre">NUMROC</span></code>.</p>
+</section>
+<section id="computing-factorizations-and-basic-operations">
+<h3>Computing factorizations and basic operations<a class="headerlink" href="#computing-factorizations-and-basic-operations" title="Link to this heading">#</a></h3>
+<p>High-level factorisation and solver routines live in <a class="reference internal" href="routines.html#module-scalapy.routines" title="scalapy.routines"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy.routines</span></code></a>
+and mirror familiar functions from <code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.linalg</span></code>:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="generated/scalapy.routines.cholesky.html#scalapy.routines.cholesky" title="scalapy.routines.cholesky"><code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.routines.cholesky()</span></code></a> for Hermitian positive-definite
+matrices.</p></li>
+<li><p><a class="reference internal" href="generated/scalapy.routines.lu.html#scalapy.routines.lu" title="scalapy.routines.lu"><code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.routines.lu()</span></code></a> for LU factorisation.</p></li>
+<li><p><a class="reference internal" href="generated/scalapy.routines.qr.html#scalapy.routines.qr" title="scalapy.routines.qr"><code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.routines.qr()</span></code></a> for QR factorisation.</p></li>
+<li><p><a class="reference internal" href="generated/scalapy.routines.eigh.html#scalapy.routines.eigh" title="scalapy.routines.eigh"><code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.routines.eigh()</span></code></a> for Hermitian eigenvalue problems.</p></li>
+<li><p><a class="reference internal" href="generated/scalapy.routines.svd.html#scalapy.routines.svd" title="scalapy.routines.svd"><code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.routines.svd()</span></code></a> for singular-value decompositions (POD)
+<span id="id3">[<a class="reference internal" href="#id18" title="G. H. Golub and C. Reinsch. Singular value decomposition and least squares solutions. Numerische Mathematik, 14:403–420, 1970. URL: https://doi.org/10.1007/BF02163027, doi:10.1007/BF02163027.">3</a>, <a class="reference internal" href="#id19" title="L. Sirovich. Turbulence and the dynamics of coherent structures. parts i–iii. Quarterly of Applied Mathematics, 45(3):561–590, 1987. URL: https://doi.org/10.1090/qam/909463, doi:10.1090/qam/909463.">7</a>]</span>.</p></li>
+</ul>
+<p>These functions accept and return <code class="xref py py-class docutils literal notranslate"><span class="pre">DistributedMatrix</span></code>
+instances and internally call the appropriate ScaLAPACK routines. Basic
+matrix operations such as matrix multiplication, transposition,
+conjugation, and triangular solves are available via operator overloads on
+<code class="xref py py-class docutils literal notranslate"><span class="pre">DistributedMatrix</span></code> or dedicated helpers like
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.core.dot_mat_mat()</span></code>.</p>
+</section>
+<section id="saving-and-loading-distributed-data">
+<h3>Saving and loading distributed data<a class="headerlink" href="#saving-and-loading-distributed-data" title="Link to this heading">#</a></h3>
+<p>Two common strategies are:</p>
+<ul class="simple">
+<li><p><strong>Global arrays.</strong> When the global problem size is moderate, each rank
+can materialise the full array via the <code class="xref py py-meth docutils literal notranslate"><span class="pre">DistributedMatrix.numpy()</span></code>
+method and save it using standard NumPy or SciPy I/O. This is
+appropriate for debugging, visualisation, or small test cases.</p></li>
+<li><p><strong>Per-rank data.</strong> For very large problems it is more scalable for each
+rank to save its local block (for example to an HDF5 dataset or a
+per-rank <code class="docutils literal notranslate"><span class="pre">.npy</span></code> file). Higher-level utilities in <a class="reference internal" href="hdf5utils.html#module-scalapy.hdf5utils" title="scalapy.hdf5utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy.hdf5utils</span></code></a>
+or <a class="reference internal" href="npyutils.html#module-scalapy.npyutils" title="scalapy.npyutils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy.npyutils</span></code></a> can help manage this layout.</p></li>
+</ul>
+<p>The choice depends on the size of the global problem and the available
+memory on each node.</p>
+</section>
+<section id="full-dmd-workflow">
+<h3>Full DMD workflow<a class="headerlink" href="#full-dmd-workflow" title="Link to this heading">#</a></h3>
+<p>The full DMD algorithm assumes that the complete dataset fits in memory
+and can be loaded into distributed matrices <code class="docutils literal notranslate"><span class="pre">X</span></code> and <code class="docutils literal notranslate"><span class="pre">Y</span></code> as described in
+the tutorial <span id="id4">[<a class="reference internal" href="#id12" title="Peter J. Schmid. Dynamic mode decomposition of numerical and experimental data. Journal of Fluid Mechanics, 656:5–28, 2010. URL: https://doi.org/10.1017/S0022112010001217, doi:10.1017/S0022112010001217.">6</a>, <a class="reference internal" href="#id13" title="Jonathan H. Tu, Clarence W. Rowley, Dirk M. Luchtenburg, Steven L. Brunton, and J. Nathan Kutz. On dynamic mode decomposition: theory and applications. Journal of Computational Dynamics, 1(2):391–421, 2014. URL: https://doi.org/10.3934/jcd.2014.1.391, doi:10.3934/jcd.2014.1.391.">11</a>]</span>.</p>
+<p>A typical workflow is:</p>
+<ol class="arabic">
+<li><p><strong>Arrange snapshots.</strong> Collect (n+1) snapshots and construct lagging
+and advanced matrices (X) and (Y) with spatial samples in rows and
+time samples in columns.</p></li>
+<li><p><strong>Compute POD / SVD.</strong> Run <code class="xref py py-func docutils literal notranslate"><span class="pre">routines.svd(X)()</span></code> to obtain
+<code class="docutils literal notranslate"><span class="pre">U,</span> <span class="pre">s,</span> <span class="pre">Vh</span></code>. Use singular-value diagnostics (elbow method, optimal hard
+threshold, cross-validation) to choose a truncation rank (r)
+<span id="id5">[<a class="reference internal" href="#id18" title="G. H. Golub and C. Reinsch. Singular value decomposition and least squares solutions. Numerische Mathematik, 14:403–420, 1970. URL: https://doi.org/10.1007/BF02163027, doi:10.1007/BF02163027.">3</a>, <a class="reference internal" href="#id19" title="L. Sirovich. Turbulence and the dynamics of coherent structures. parts i–iii. Quarterly of Applied Mathematics, 45(3):561–590, 1987. URL: https://doi.org/10.1090/qam/909463, doi:10.1090/qam/909463.">7</a>]</span>.</p></li>
+<li><p><strong>Form reduced operators.</strong> Use <code class="xref py py-func docutils literal notranslate"><span class="pre">routines.dot()</span></code> and basic NumPy
+operations to build the reduced evolution matrix (S) of size
+(r times r),</p>
+<div class="math notranslate nohighlight">
+\[S = U_r^\ast Y V_r \Sigma_r^{-1},\]</div>
+<p>where (U_r), (V_r) and (Sigma_r) denote truncated factors.</p>
+</li>
+<li><p><strong>Eigenanalysis.</strong> Compute eigenvalues and eigenvectors of (S) using
+<code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy.linalg</span></code> or <code class="xref py py-mod docutils literal notranslate"><span class="pre">scipy.linalg</span></code>. Lift them back through
+<code class="docutils literal notranslate"><span class="pre">U_r</span></code> to obtain DMD modes and their temporal behaviour
+<span id="id6">[<a class="reference internal" href="#id13" title="Jonathan H. Tu, Clarence W. Rowley, Dirk M. Luchtenburg, Steven L. Brunton, and J. Nathan Kutz. On dynamic mode decomposition: theory and applications. Journal of Computational Dynamics, 1(2):391–421, 2014. URL: https://doi.org/10.3934/jcd.2014.1.391, doi:10.3934/jcd.2014.1.391.">11</a>, <a class="reference internal" href="#id14" title="Matthew O. Williams, Ioannis G. Kevrekidis, and Clarence W. Rowley. A data-driven approximation of the koopman operator: extending dynamic mode decomposition. Journal of Nonlinear Science, 25:1307–1346, 2015. URL: https://doi.org/10.1007/s00332-015-9258-5, doi:10.1007/s00332-015-9258-5.">12</a>]</span>.</p></li>
+<li><p><strong>Mode selection and reconstruction.</strong> Use energy criteria or
+sparsity-promoting regularisation (ridge, Lasso, elastic-net) to select
+physically relevant modes, then reconstruct approximations to the
+original data or forecast future states using the chosen subset
+<span id="id7">[<a class="reference internal" href="#id17" title="Eric Askham and J. Nathan Kutz. Variable projection methods for an optimized dynamic mode decomposition. SIAM Journal on Applied Dynamical Systems, 17(1):380–416, 2018. URL: https://doi.org/10.1137/17M1129696, doi:10.1137/17M1129696.">1</a>, <a class="reference internal" href="#id21" title="Steven L. Brunton, Joshua L. Proctor, and J. Nathan Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. Proceedings of the National Academy of Sciences, 113(15):393–398, 2016. URL: https://doi.org/10.1073/pnas.1517384113, doi:10.1073/pnas.1517384113.">2</a>, <a class="reference internal" href="#id20" title="J. Nathan Kutz, Xing Fu, and Steven L. Brunton. Multiresolution dynamic mode decomposition. SIAM Journal on Applied Dynamical Systems, 15(2):713–735, 2016. URL: https://doi.org/10.1137/15M1029102, doi:10.1137/15M1029102.">5</a>]</span>.</p></li>
+</ol>
+<p>All large matrix operations in steps 2–3 are handled in distributed form by
+ScaLAPACK through <a class="reference internal" href="api/generated/scalapy.html#module-scalapy" title="scalapy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy</span></code></a>, while steps 4–5 typically operate on
+small dense arrays.</p>
+</section>
+<section id="streaming-dmd-workflow">
+<h3>Streaming DMD workflow<a class="headerlink" href="#streaming-dmd-workflow" title="Link to this heading">#</a></h3>
+<p>Streaming DMD targets scenarios where the dataset is too large to store in
+memory or when data arrive continuously. Instead of building <code class="docutils literal notranslate"><span class="pre">X</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Y</span></code> explicitly, the algorithm maintains low-rank representations of the
+correlation matrices and updates them as new snapshot pairs arrive
+<span id="id8">[<a class="reference internal" href="#id16" title="Jonathan H. Tu, Eric A. Askham, Steven L. Brunton, J. Nathan Kutz, and Michael O. Williams. Streaming approximate dynamic mode decomposition algorithms for big data. SIAM Journal on Applied Dynamical Systems, 15(1):152–184, 2016. URL: https://doi.org/10.1137/15M1017955, doi:10.1137/15M1017955.">10</a>]</span>.</p>
+<p>In a distributed setting the high-level workflow is:</p>
+<ol class="arabic simple">
+<li><p><strong>Initialisation.</strong> Create distributed correlation matrices (for example
+(G_X approx sum x_k x_k^top) and (H approx sum y_k x_k^top))
+as <code class="xref py py-class docutils literal notranslate"><span class="pre">DistributedMatrix</span></code> instances.</p></li>
+<li><p><strong>Online updates.</strong> For each new pair of snapshots ((x_k, y_k)),
+distribute them across the grid and update the correlations using
+<code class="xref py py-func docutils literal notranslate"><span class="pre">scalapy.core.dot()</span></code> and elementwise operations.</p></li>
+<li><p><strong>Periodic POD update.</strong> At configurable intervals, run
+<code class="xref py py-func docutils literal notranslate"><span class="pre">routines.svd()</span></code> on the correlation matrices to obtain an updated
+POD basis. This step mirrors the role of the SVD of <code class="docutils literal notranslate"><span class="pre">X</span></code> in full
+DMD, but operates on smaller matrices derived from accumulated
+statistics.</p></li>
+<li><p><strong>Reduced evolution and modes.</strong> Once the basis is updated, form the
+reduced evolution operator and compute DMD modes as in the full DMD
+workflow.</p></li>
+</ol>
+<p>This online approach reduces memory requirements and enables DMD analysis
+on streaming or evolving datasets, while still leveraging ScaLAPACK for
+the expensive linear algebra operations.</p>
+</section>
+<section id="running-locally-versus-on-an-hpc-cluster">
+<h3>Running locally versus on an HPC cluster<a class="headerlink" href="#running-locally-versus-on-an-hpc-cluster" title="Link to this heading">#</a></h3>
+<p>The same user code can run on a laptop or on a large HPC system. The main
+differences are:</p>
+<ul class="simple">
+<li><p><strong>Number of MPI ranks.</strong> On a laptop you might use 2–4 ranks; on a
+cluster you may use hundreds. The <code class="xref py py-class docutils literal notranslate"><span class="pre">blacs.GridContext</span></code> should be
+chosen to have roughly equal numbers of rows and columns to maximise
+performance. For <code class="docutils literal notranslate"><span class="pre">P</span></code> ranks, a good starting point is to choose
+<code class="docutils literal notranslate"><span class="pre">(p,</span> <span class="pre">q)</span></code> such that <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">*</span> <span class="pre">q</span> <span class="pre">==</span> <span class="pre">P</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">≈</span> <span class="pre">q</span></code>.</p></li>
+<li><p><strong>Block size.</strong> Larger block sizes (32–256) usually yield better
+performance on modern architectures because they increase the size of
+local Level-3 BLAS calls. However, extremely large blocks can hurt load
+balancing for non-square matrices.</p></li>
+<li><p><strong>I/O strategy.</strong> On clusters, parallel I/O (HDF5, parallel file systems)
+is essential for large datasets. <a class="reference internal" href="hdf5utils.html#module-scalapy.hdf5utils" title="scalapy.hdf5utils"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy.hdf5utils</span></code></a> can help map
+between file-based layouts and distributed matrices.</p></li>
+<li><p><strong>Batching and windows.</strong> For very long time series, consider running
+full DMD on sliding or hierarchical windows in time to capture different
+dynamical regimes without storing the entire dataset at once
+<span id="id9">[<a class="reference internal" href="#id20" title="J. Nathan Kutz, Xing Fu, and Steven L. Brunton. Multiresolution dynamic mode decomposition. SIAM Journal on Applied Dynamical Systems, 15(2):713–735, 2016. URL: https://doi.org/10.1137/15M1029102, doi:10.1137/15M1029102.">5</a>]</span>.</p></li>
+</ul>
+</section>
+<section id="putting-it-all-together">
+<h3>Putting it all together<a class="headerlink" href="#putting-it-all-together" title="Link to this heading">#</a></h3>
+<p>The <a class="reference internal" href="tutorial.html"><span class="doc">Tutorial</span></a> provides a step-by-step walkthrough on constructing a
+distributed DMD pipeline with <a class="reference internal" href="api/generated/scalapy.html#module-scalapy" title="scalapy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">scalapy</span></code></a>. The <a class="reference internal" href="examples.html"><span class="doc">Examples</span></a> page
+contains additional short scripts illustrating variations of these
+workflows. For the underlying mathematical details and design choices, refer to the
+internal Nanohmics technical notes on DMD algorithms and their
+distributed-memory realisation with ScaLAPACK and scalapy
+<span id="id10">[<a class="reference internal" href="#id22" title="Ioan Sturzu and Sebastian Liska. Dmd algorithms. Technical Note TN-2213-1, Nanohmics Inc., Austin, Texas, USA, 2022. Internal technical note; not publicly available. URL: https://www.nanohmics.com/.">8</a>, <a class="reference internal" href="#id23" title="Ioan Sturzu and Sebastian Liska. Distributed-memory parallel processing of dmd algorithms. Technical Note TN-2213-2, Nanohmics Inc., Austin, Texas, USA, 2023. Internal technical note; not publicly available. URL: https://www.nanohmics.com/.">9</a>]</span>.</p>
+</section>
+<section id="references">
+<h3>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h3>
+<div class="docutils container" id="id11">
+<div role="list" class="citation-list">
+<div class="citation" id="id17" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">1</a><span class="fn-bracket">]</span></span>
+<p>Eric Askham and J. Nathan Kutz. Variable projection methods for an optimized dynamic mode decomposition. <em>SIAM Journal on Applied Dynamical Systems</em>, 17(1):380–416, 2018. URL: <a class="reference external" href="https://doi.org/10.1137/17M1129696">https://doi.org/10.1137/17M1129696</a>, <a class="reference external" href="https://doi.org/10.1137/17M1129696">doi:10.1137/17M1129696</a>.</p>
+</div>
+<div class="citation" id="id21" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id7">2</a><span class="fn-bracket">]</span></span>
+<p>Steven L. Brunton, Joshua L. Proctor, and J. Nathan Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. <em>Proceedings of the National Academy of Sciences</em>, 113(15):393–398, 2016. URL: <a class="reference external" href="https://doi.org/10.1073/pnas.1517384113">https://doi.org/10.1073/pnas.1517384113</a>, <a class="reference external" href="https://doi.org/10.1073/pnas.1517384113">doi:10.1073/pnas.1517384113</a>.</p>
+</div>
+<div class="citation" id="id18" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>G. H. Golub and C. Reinsch. Singular value decomposition and least squares solutions. <em>Numerische Mathematik</em>, 14:403–420, 1970. URL: <a class="reference external" href="https://doi.org/10.1007/BF02163027">https://doi.org/10.1007/BF02163027</a>, <a class="reference external" href="https://doi.org/10.1007/BF02163027">doi:10.1007/BF02163027</a>.</p>
+</div>
+<div class="citation" id="id15" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
+<p>B. O. Koopman. Hamiltonian systems and transformation theory. <em>Proceedings of the National Academy of Sciences</em>, 17(5):315–318, 1931. URL: <a class="reference external" href="https://doi.org/10.1073/pnas.17.5.315">https://doi.org/10.1073/pnas.17.5.315</a>, <a class="reference external" href="https://doi.org/10.1073/pnas.17.5.315">doi:10.1073/pnas.17.5.315</a>.</p>
+</div>
+<div class="citation" id="id20" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id7">1</a>,<a role="doc-backlink" href="#id9">2</a>)</span>
+<p>J. Nathan Kutz, Xing Fu, and Steven L. Brunton. Multiresolution dynamic mode decomposition. <em>SIAM Journal on Applied Dynamical Systems</em>, 15(2):713–735, 2016. URL: <a class="reference external" href="https://doi.org/10.1137/15M1029102">https://doi.org/10.1137/15M1029102</a>, <a class="reference external" href="https://doi.org/10.1137/15M1029102">doi:10.1137/15M1029102</a>.</p>
+</div>
+<div class="citation" id="id12" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id4">2</a>)</span>
+<p>Peter J. Schmid. Dynamic mode decomposition of numerical and experimental data. <em>Journal of Fluid Mechanics</em>, 656:5–28, 2010. URL: <a class="reference external" href="https://doi.org/10.1017/S0022112010001217">https://doi.org/10.1017/S0022112010001217</a>, <a class="reference external" href="https://doi.org/10.1017/S0022112010001217">doi:10.1017/S0022112010001217</a>.</p>
+</div>
+<div class="citation" id="id19" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id3">1</a>,<a role="doc-backlink" href="#id5">2</a>)</span>
+<p>L. Sirovich. Turbulence and the dynamics of coherent structures. parts i–iii. <em>Quarterly of Applied Mathematics</em>, 45(3):561–590, 1987. URL: <a class="reference external" href="https://doi.org/10.1090/qam/909463">https://doi.org/10.1090/qam/909463</a>, <a class="reference external" href="https://doi.org/10.1090/qam/909463">doi:10.1090/qam/909463</a>.</p>
+</div>
+<div class="citation" id="id22" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">8</a><span class="fn-bracket">]</span></span>
+<p>Ioan Sturzu and Sebastian Liska. Dmd algorithms. Technical Note TN-2213-1, Nanohmics Inc., Austin, Texas, USA, 2022. Internal technical note; not publicly available. URL: <a class="reference external" href="https://www.nanohmics.com/">https://www.nanohmics.com/</a>.</p>
+</div>
+<div class="citation" id="id23" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id10">9</a><span class="fn-bracket">]</span></span>
+<p>Ioan Sturzu and Sebastian Liska. Distributed-memory parallel processing of dmd algorithms. Technical Note TN-2213-2, Nanohmics Inc., Austin, Texas, USA, 2023. Internal technical note; not publicly available. URL: <a class="reference external" href="https://www.nanohmics.com/">https://www.nanohmics.com/</a>.</p>
+</div>
+<div class="citation" id="id16" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id8">2</a>)</span>
+<p>Jonathan H. Tu, Eric A. Askham, Steven L. Brunton, J. Nathan Kutz, and Michael O. Williams. Streaming approximate dynamic mode decomposition algorithms for big data. <em>SIAM Journal on Applied Dynamical Systems</em>, 15(1):152–184, 2016. URL: <a class="reference external" href="https://doi.org/10.1137/15M1017955">https://doi.org/10.1137/15M1017955</a>, <a class="reference external" href="https://doi.org/10.1137/15M1017955">doi:10.1137/15M1017955</a>.</p>
+</div>
+<div class="citation" id="id13" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span>11<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id1">1</a>,<a role="doc-backlink" href="#id2">2</a>,<a role="doc-backlink" href="#id4">3</a>,<a role="doc-backlink" href="#id6">4</a>)</span>
+<p>Jonathan H. Tu, Clarence W. Rowley, Dirk M. Luchtenburg, Steven L. Brunton, and J. Nathan Kutz. On dynamic mode decomposition: theory and applications. <em>Journal of Computational Dynamics</em>, 1(2):391–421, 2014. URL: <a class="reference external" href="https://doi.org/10.3934/jcd.2014.1.391">https://doi.org/10.3934/jcd.2014.1.391</a>, <a class="reference external" href="https://doi.org/10.3934/jcd.2014.1.391">doi:10.3934/jcd.2014.1.391</a>.</p>
+</div>
+<div class="citation" id="id14" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id6">12</a><span class="fn-bracket">]</span></span>
+<p>Matthew O. Williams, Ioannis G. Kevrekidis, and Clarence W. Rowley. A data-driven approximation of the koopman operator: extending dynamic mode decomposition. <em>Journal of Nonlinear Science</em>, 25:1307–1346, 2015. URL: <a class="reference external" href="https://doi.org/10.1007/s00332-015-9258-5">https://doi.org/10.1007/s00332-015-9258-5</a>, <a class="reference external" href="https://doi.org/10.1007/s00332-015-9258-5">doi:10.1007/s00332-015-9258-5</a>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#concepts">Concepts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workflows">Workflows</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#creating-and-distributing-matrices">Creating and distributing matrices</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#computing-factorizations-and-basic-operations">Computing factorizations and basic operations</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-and-loading-distributed-data">Saving and loading distributed data</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#full-dmd-workflow">Full DMD workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-dmd-workflow">Streaming DMD workflow</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#running-locally-versus-on-an-hpc-cluster">Running locally versus on an HPC cluster</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#putting-it-all-together">Putting it all together</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/user_guide.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2014, J. Richard Shaw; 2025, Ioan Sturzu.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.1.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+User guide
+==========
+
+This section describes the main concepts and workflows when using scalapy.
+It complements the API reference by focusing on how to do tasks rather than
+listing every function.
+
+Concepts
+--------
+
+.. toctree::
+  :maxdepth: 1
+
+  blockcyclic
+  core
+  hdf5utils
+  npyutils
+  routines
+  misc
+  util
+
+Workflows
+---------
+
+.. todo::
+
+  Add short how-to pages for common tasks, such as:
+
+  * Creating and distributing matrices.
+  * Computing factorizations (LU, QR, Cholesky).
+  * Computing eigenvalues and singular values.
+  * Saving and loading distributed data.
+  * Running on a laptop versus an HPC cluster.

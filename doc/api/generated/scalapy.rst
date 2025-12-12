@@ -1,0 +1,6 @@
+﻿scalapy
+=======
+
+.. automodule:: scalapy
+
+   

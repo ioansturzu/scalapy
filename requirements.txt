@@ -1,0 +1,30 @@
+# Core numerical / MPI stack
+numpy==1.22.4
+mpi4py==4.1.1
+Cython==0.29.36
+setuptools==59.8.0
+wheel<1.0
+
+# Linear algebra / plotting
+scipy>=1.10,<1.11
+matplotlib>=3.5,<3.9
+
+# I/O and utilities
+h5py==3.9.0
+termcolor>=1.1,<3
+npy-append-array==0.9.19
+
+# Visualization / VTK-based helpers (used in dmd_utils)
+vtk==9.3.1
+# nanovtk  # not on PyPI; install from your local/internal source if needed
+
+# Image I/O for demos (imread)
+scikit-image==0.22.0
+
+# Docs
+sphinx>=6,<8
+sphinx-bootstrap-theme==0.8.1
+
+# Tests
+pytest>=7,<9
+pytest-mpi==0.6
