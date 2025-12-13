@@ -102,6 +102,16 @@ def _pxxxgvx(
   """Wrapper for ScaLAPACK p?sygvx/p?hegvx (generalized symmetric/hermitian eigenproblem)."""
   n = A.shape[0]
 
+  # The ScaLAPACK documentation recommends setting ``abstol`` to a small
+  # positive value such as ``2*LAMCH('S')`` to request high relative
+  # accuracy.  Passing zero leaves the choice to the underlying library and
+  # has been observed to occasionally return eigenvectors that fall outside
+  # the expected error tolerance for our randomized test matrices.  Using
+  # the dtype-specific machine epsilon provides a predictable, tight
+  # tolerance without requiring any extra inputs from callers.
+  if abstol == 0.0:
+    abstol = np.finfo(util.real_equiv(A.dtype)).eps
+
   w = np.zeros(n, dtype=util.real_equiv(A.dtype))
   Z = core.empty_like(A)
 
