@@ -1,5 +1,7 @@
 # Core numerical / MPI stack
-numpy==1.22.4
+# Use NumPy 1.26 to match the compiled extension ABI expected by the
+# prebuilt scalapy wheels used during documentation generation.
+numpy>=1.26,<2
 mpi4py==4.1.1
 Cython==0.29.36
 setuptools==59.8.0
@@ -22,7 +24,9 @@ vtk==9.3.1
 scikit-image==0.22.0
 
 # Docs
-sphinx>=6,<8
+# Allow current Sphinx releases used in CI while keeping ahead of the next
+# major version for safety.
+sphinx>=7,<9
 sphinx-bootstrap-theme==0.8.1
 
 # Tests
