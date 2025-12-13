@@ -291,6 +291,11 @@ def eigh(
   if type_ not in (1, 2, 3):
     raise core.ScalapackException("Type argument invalid.")
 
+  # Use dtype-aware tolerances to encourage better eigenvector orthogonality.
+  dtype_eps = np.finfo(util.real_equiv(A_work.dtype)).eps
+  abstol = dtype_eps
+  orfac = np.sqrt(dtype_eps)
+
   evals, evecs, m, nz, info, ifail, fail_cluster_ix, fail_gap_size = _pxxxgvx(
     type_,
     task,
@@ -302,6 +307,8 @@ def eigh(
     vu,
     il,
     iu,
+    abstol=abstol,
+    orfac=orfac,
   )
 
   if info < 0:
