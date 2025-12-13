@@ -35,6 +35,17 @@ autosummary_generate = True
 autodoc_typehints = "description"
 todo_include_todos = True
 
+# Mock heavy/compiled dependencies so docs can be built without MPI and
+# compiled extensions on CI runners.
+autodoc_mock_imports = [
+  "mpi4py",
+  "scalapy.blacs",
+  "scalapy.mpi3util",
+  "scalapy.lowlevel.pblas",
+  "scalapy.lowlevel.scalapack",
+  "scalapy.lowlevel.redist",
+]
+
 # BibTeX configuration
 bibtex_bibfiles = ["refs.bib"]
 # Optional: set a default style; 'plain' matches the tutorial/user_guide
