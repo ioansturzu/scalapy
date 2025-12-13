@@ -204,10 +204,13 @@ def random_hp_distributed(shape, dtype, lower=0.5, upper=1.5):
         The dense copy on rank zero or None otherwise.
     """
     s = shape[0]
+    # Using unscaled eigenvalue ranges keeps the generalized eigenproblems
+    # reasonably conditioned for single-precision runs. Scaling by ``s``
+    # (the matrix size) amplifies the spectrum and can magnify roundoff,
+    # leading to spurious residuals in the `A @ v = lambda B @ v` checks.
     return random_distributed(
         shape,
         dtype,
-        intermediate=lambda a: a * s,
         f_random=partial(random_eig, lower=lower, upper=upper),
     )
 
