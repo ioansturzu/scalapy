@@ -229,21 +229,22 @@ ReadTheDocs uses the same config (`readthedocs.yml`).
 
   (OpenMPI). Other MPIs may need tweaks in `setup.py`.
 
-## GitLab deployment and CI/CD
+## GitHub Actions CI
 
-The repository can be mirrored or pushed directly to GitLab and tested automatically with the provided `.gitlab-ci.yml` pipeline:
+This repository includes a GitHub Actions workflow (for example in `.github/workflows/ci.yml`) that runs basic linting and MPI-based tests on every push and pull request.
 
-1. Create a new GitLab project and push the code (or configure a mirror) so that the branch you want to verify is available on GitLab.
-2. Set up a repository-level CI/CD variable named `PIP_CACHE_DIR` (optional) if you want to control where pip caches wheels; otherwise the default in the pipeline is used.
-3. Ensure GitLab runners have Docker-in-Docker or shell access to install system packages. The pipeline installs OpenMPI and uses `mpiexec -n 2` to exercise the test suite.
-4. Each push/merge request triggers two stages:
+1. Push the repository to GitHub and ensure **Actions** are enabled for the project.
+2. If you want to control where `pip` caches wheels, add an environment variable such as `PIP_CACHE_DIR` in the workflow file or as a repository-level secret; otherwise the default cache location in the workflow is used.
+3. The workflow is designed to run on standard GitHub-hosted runners (e.g. `ubuntu-latest`). It installs OpenMPI and uses `mpiexec -n 2` to exercise the test suite. If you prefer a self-hosted runner with a different MPI distribution, adjust the installation commands in the workflow accordingly.
+4. Each push or pull request triggers two logical stages:
 
-   - **lint**: installs the Python dependencies and runs `python -m compileall` as a quick syntax check.
-   - **test**: installs system MPI libraries, installs Python requirements, and runs the full test suite with `mpiexec -n 2 python -m pytest tests`.
+   - **lint**: installs the Python dependencies and runs a fast syntax check (for example `python -m compileall`).
+   - **test**: installs system MPI libraries, installs Python requirements, and runs the test suite with `mpiexec -n 2 python -m pytest tests`.
 
-5. If your GitLab runners lack OpenMPI, extend the `.gitlab-ci.yml` in your fork to point at a runner with MPI support or adjust the `before_script` to match your MPI distribution.
+5. If your runners do not have OpenMPI (or you use a different MPI implementation), edit the workflow’s setup step to install the appropriate MPI stack or point the job at a self-hosted runner with MPI preinstalled.
 
-With this configuration, merge requests automatically show green/red status based on the distributed test run, without manual setup on contributors' machines.
+With this configuration, pull requests automatically show a green/red CI status based on the distributed test run, without requiring contributors to set up MPI or the test environment locally.
+
 ## License
 
 The original scalapy project:
